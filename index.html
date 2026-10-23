@@ -20,19 +20,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>ORAKASE 오라카세 — 작은 화면에, 큰 재미를.</title>
   <link rel="icon" href="assets/orakase-logo-on-dark.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script src="app.js?v=8" defer></script>
-  <script src="playroom.js?v=9" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
   <header class="site-header">
     <a class="brand" href="#" aria-label="오라카세 홈"><img class="official-logo" src="assets/orakase-logo-on-dark.png" width="1200" height="800" alt="ORAKASE 오라카세"><span>오라카세</span></a>
-    <nav aria-label="주 메뉴"><a href="#choose">게임</a><a href="#playlab">직접 체험</a><a href="#story">스튜디오</a></nav>
+    <nav aria-label="주 메뉴"><a href="#choose">게임</a><a href="#story">스튜디오</a><a href="#contact">연락하기</a></nav>
   </header>
   <main id="main">
     <section class="arcade" id="choose" aria-label="플레이할 게임 고르기">
-      <div class="arcade-topline"><p>ORAKASE <span>/</span> PRESS START</p><a href="#playlab">반사 감각, 먼저 맛보기 <span aria-hidden="true">↘</span></a></div>
+      <div class="arcade-topline"><p>ORAKASE <span>/</span> PRESS START</p><a href="#games">실제 플레이 더 보기 <span aria-hidden="true">↘</span></a></div>
       <div class="game-selector" role="tablist" aria-label="첫 화면 게임 선택">
         <button id="choose-spinpop" type="button" role="tab" aria-selected="true" aria-controls="featured-panel" tabindex="0" data-featured-game="spinpop"><img src="assets/spinpop-icon.webp" width="64" height="64" alt=""><span><small>01 / ROTATE &amp; COMBO</small><strong>SPINPOP</strong></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
         <button id="choose-math" type="button" role="tab" aria-selected="false" aria-controls="featured-panel" tabindex="-1" data-featured-game="math"><img src="assets/math-icon.webp" width="64" height="64" alt=""><span><small>02 / SOLVE &amp; SHOOT</small><strong>산수 지구 방위대</strong></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
@@ -50,17 +49,6 @@
         <p class="featured-note" id="hero-store-note">Google Play · 무료 다운로드 · 광고 포함</p>
       </div>
       <p class="selector-status visually-hidden" id="selection-status" role="status" aria-live="polite" aria-atomic="true">선택한 게임: SpinPop</p>
-    </section>
-
-    <section class="playlab" id="playlab" aria-labelledby="playlab-title">
-      <div class="lab-copy"><p class="eyebrow">DON'T JUST SCROLL. TRY A BOUNCE.</p><h2 id="playlab-title">손끝으로,<br><span>한 번 더.</span></h2><p class="lab-intro">벽을 돌리면 공의 길이 달라집니다.<br>각도를 바꿔 타깃에 닿으면 콤보!</p><p class="lab-disclosure">SpinPop의 반사 감각에서 착안한 웹 체험입니다.<br>실제 앱 플레이는 위의 게임 화면과 영상에서 확인하세요.</p><a href="#spinpop" class="text-link">SpinPop 더 알아보기 <span aria-hidden="true">↗</span></a></div>
-      <div class="lab-machine">
-        <div class="lab-scoreboard"><span><small>WEB PLAYLAB</small><strong id="lab-mode">반사 실험</strong></span><span><small>COMBO</small><output id="lab-combo">0</output></span><span><small>ROUND</small><output id="lab-time">12.0</output></span></div>
-        <div class="lab-canvas-wrap"><canvas id="lab-canvas" width="512" height="512" tabindex="0" aria-label="회전하는 벽 안에서 공을 반사해 타깃을 맞히는 웹 체험" aria-describedby="lab-instructions">캔버스가 보이지 않으면 위에서 실제 게임 영상과 설치 링크를 이용할 수 있습니다.</canvas><p id="lab-hint">벽을 돌려 타깃을 맞혀보세요.</p></div>
-        <div class="lab-buttons"><button id="lab-start" class="lab-start" type="button">12초 시작 <span aria-hidden="true">↗</span></button><button id="lab-pause" type="button">멈추기</button><button id="lab-step" type="button">공 보내기</button></div>
-        <div class="lab-angle-controls"><button id="lab-left" type="button" aria-label="벽을 왼쪽으로 돌리기">↶</button><label for="lab-angle"><span>벽 회전</span><input id="lab-angle" type="range" min="0" max="360" value="0" step="1" aria-label="벽 회전 각도"></label><button id="lab-right" type="button" aria-label="벽을 오른쪽으로 돌리기">↷</button></div>
-        <p class="lab-instructions" id="lab-instructions">드래그 또는 ← → 키로 회전 · Space 시작/멈춤 · Esc 멈춤</p><p class="lab-status" id="lab-status" role="status" aria-live="polite" aria-atomic="true">직접 돌리면 감이 옵니다. 준비됐나요?</p>
-      </div>
     </section>
 
     <section class="games" id="games" aria-labelledby="games-title">

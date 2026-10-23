@@ -28,15 +28,9 @@
   const TARGET_RADIUS = 16;
   const RUN_SECONDS = 12;
   const DEMO_SECONDS = 3;
-  const WALL_SPEED = 0.22;
   const STEP = 1 / 120;
   const TARGETS = [[100, -98], [100, 98], [-100, 100], [-100, -76]];
-  const LAUNCHES = [
-    { p: [-70, -12], v: [135, -66] },
-    { p: [-75, 12], v: [135, 66] },
-    { p: [75, -12], v: [-135, 66] },
-    { p: [75, 12], v: [-135, -66] }
-  ];
+  const INITIAL_BALL = { p: [-70, -12], v: [150, 30] };
   const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reducedMotion = reduceQuery.matches;
   let angle = 0;
@@ -85,15 +79,15 @@
     if (!frameId) draw();
   }
 
-  function resetBall(index) {
-    const launch = LAUNCHES[index];
+  function resetBall() {
+    const launch = INITIAL_BALL;
     const p = rotate(launch.p[0], launch.p[1], angle);
     const v = rotate(launch.v[0], launch.v[1], angle);
     ball = {
       x: p.x,
       y: p.y,
-      vx: v.x - WALL_SPEED * p.y,
-      vy: v.y + WALL_SPEED * p.x
+      vx: v.x,
+      vy: v.y
     };
   }
 
@@ -137,7 +131,7 @@
     remaining = RUN_SECONDS;
     trail.length = 0;
     comboOutput.textContent = '0';
-    resetBall(targetIndex);
+    resetBall();
     updateTimeDisplay(true);
   }
 
@@ -209,15 +203,11 @@
     }
     targetIndex = (targetIndex + 1) % TARGETS.length;
     trail.length = 0;
-    resetBall(targetIndex);
   }
 
   function physicsStep(delta, keepTrail) {
-    angle = normalizeAngle(angle + WALL_SPEED * delta);
     const localPosition = rotate(ball.x, ball.y, -angle);
-    const frameVx = -WALL_SPEED * ball.y;
-    const frameVy = WALL_SPEED * ball.x;
-    const localVelocity = rotate(ball.vx - frameVx, ball.vy - frameVy, -angle);
+    const localVelocity = rotate(ball.vx, ball.vy, -angle);
     localPosition.x += localVelocity.x * delta;
     localPosition.y += localVelocity.y * delta;
 
@@ -240,8 +230,8 @@
     const worldVelocity = rotate(localVelocity.x, localVelocity.y, angle);
     ball.x = worldPosition.x;
     ball.y = worldPosition.y;
-    ball.vx = worldVelocity.x - WALL_SPEED * worldPosition.y;
-    ball.vy = worldVelocity.y + WALL_SPEED * worldPosition.x;
+    ball.vx = worldVelocity.x;
+    ball.vy = worldVelocity.y;
 
     if (keepTrail && !reducedMotion) {
       trail.push({ x: ball.x, y: ball.y });
@@ -309,7 +299,7 @@
     combo = 0;
     comboOutput.textContent = '0';
     trail.length = 0;
-    resetBall(targetIndex);
+    resetBall();
     runMode = 'demo';
     setHint('3초 미리보기입니다. 이 동작은 점수에 포함되지 않습니다.');
     updateControls();
@@ -502,7 +492,7 @@
     observer.observe(canvas);
   }
 
-  resetBall(targetIndex);
+  resetBall();
   syncAngleControl();
   updateControls();
   setHint(reducedMotion

@@ -20,32 +20,47 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>ORAKASE 오라카세 — 작은 화면에, 큰 재미를.</title>
   <link rel="icon" href="assets/orakase-logo-on-dark.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script src="app.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="app.js?v=8" defer></script>
+  <script src="playroom.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
   <header class="site-header">
     <a class="brand" href="#" aria-label="오라카세 홈"><img class="official-logo" src="assets/orakase-logo-on-dark.png" width="1200" height="800" alt="ORAKASE 오라카세"><span>오라카세</span></a>
-    <nav aria-label="주 메뉴"><a href="#games">게임</a><a href="#story">스튜디오</a><a href="#contact">연락하기 <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="주 메뉴"><a href="#choose">게임</a><a href="#playlab">직접 체험</a><a href="#story">스튜디오</a></nav>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ORAKASE GAME STUDIO</p>
-        <h1 id="hero-title"><span class="title-line"><span>작은 화면에,</span></span><span class="title-line"><span>큰 재미를<span class="title-period">.</span></span></span></h1>
-        <p class="hero-description">각도를 읽는 손끝부터<br>지구를 지키는 정답 하나까지.<br>오늘도, 다음 플레이를 만듭니다.</p>
-        <a class="button button-lime" href="#games">나의 다음 게임 찾기 <span aria-hidden="true">↓</span></a>
-        <div class="hero-downloads" aria-label="Android 게임 바로 설치"><a href="https://play.google.com/store/apps/details?id=com.mhaha.spinpop&amp;hl=ko" target="_blank" rel="noopener noreferrer" aria-label="SpinPop Google Play 설치 페이지 새 창">SPINPOP <span aria-hidden="true">↗</span></a><a href="https://play.google.com/store/apps/details?id=com.mhaha.sansudefense&amp;hl=ko" target="_blank" rel="noopener noreferrer" aria-label="산수 지구 방위대 Google Play 설치 페이지 새 창">산수 지구 방위대 <span aria-hidden="true">↗</span></a></div>
+    <section class="arcade" id="choose" aria-label="플레이할 게임 고르기">
+      <div class="arcade-topline"><p>ORAKASE <span>/</span> PRESS START</p><a href="#playlab">반사 감각, 먼저 맛보기 <span aria-hidden="true">↘</span></a></div>
+      <div class="game-selector" role="tablist" aria-label="첫 화면 게임 선택">
+        <button id="choose-spinpop" type="button" role="tab" aria-selected="true" aria-controls="featured-panel" tabindex="0" data-featured-game="spinpop"><img src="assets/spinpop-icon.webp" width="64" height="64" alt=""><span><small>01 / ROTATE &amp; COMBO</small><strong>SPINPOP</strong></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+        <button id="choose-math" type="button" role="tab" aria-selected="false" aria-controls="featured-panel" tabindex="-1" data-featured-game="math"><img src="assets/math-icon.webp" width="64" height="64" alt=""><span><small>02 / SOLVE &amp; SHOOT</small><strong>산수 지구 방위대</strong></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
       </div>
-      <div class="hero-stage" data-scene="0" data-game="spinpop" aria-label="두 게임의 실제 플레이 화면 쇼케이스">
-        <p class="stage-edition">게임 화면을 눌러, 다음 플레이를 골라보세요.</p>
-        <figure class="hero-phone phone-spin"><div class="hero-screen"><img src="assets/spinpop-02.webp" width="720" height="1280" alt="SpinPop 실제 플레이 화면" fetchpriority="high"><img class="scene-alternate" src="assets/spinpop-03.webp" width="720" height="1280" alt="" aria-hidden="true"></div><figcaption><span>01 / SPINPOP</span><span class="tiny-dot"></span></figcaption><button class="hero-game-select" type="button" data-select-game="spinpop" aria-label="SpinPop을 주 화면으로 보기" aria-pressed="true"></button></figure>
-        <figure class="hero-phone phone-math"><div class="hero-screen"><img src="assets/math-01.webp" width="720" height="1280" alt="산수 지구 방위대 실제 플레이 화면" fetchpriority="high"><img class="scene-alternate" src="assets/math-03.webp" width="720" height="1280" alt="" aria-hidden="true"></div><figcaption><span>02 / 산수 지구 방위대</span><span class="tiny-dot purple"></span></figcaption><button class="hero-game-select" type="button" data-select-game="math" aria-label="산수 지구 방위대를 주 화면으로 보기" aria-pressed="false"></button></figure>
-        <div class="stage-controls"><span class="stage-scene-number" aria-hidden="true">SCENE 01 / 02</span><button class="scene-button" id="hero-scene-next" type="button" aria-label="두 게임의 다른 플레이 장면 보기" aria-describedby="hero-scene-status">다른 장면 보기 <span aria-hidden="true">↔</span></button></div>
-        <p class="visually-hidden" id="hero-scene-status" role="status" aria-live="polite" aria-atomic="true">현재 장면: SpinPop 콤보와 산수 지구 방위대 기본 플레이.</p>
+      <div class="featured-panel" id="featured-panel" data-game="spinpop" role="tabpanel" aria-labelledby="choose-spinpop">
+        <div class="featured-heading"><p class="featured-kicker" id="selected-kicker">NEON ARCADE · ANDROID</p><h1 id="featured-title">SPINPOP</h1></div>
+        <div class="featured-art" aria-label="선택한 게임의 실제 앱 화면">
+          <span class="art-word" aria-hidden="true" id="art-word">SPIN.</span><span class="art-orbit" aria-hidden="true"></span>
+          <div class="actual-screen"><img id="featured-shot-main" src="assets/spinpop-01.webp" width="720" height="1280" alt="SpinPop 기본 플레이의 실제 앱 화면" fetchpriority="high"><img id="featured-shot-next" src="assets/spinpop-03.webp" width="720" height="1280" alt="" aria-hidden="true"></div>
+          <div class="art-caption"><span><i aria-hidden="true"></i> 실제 앱 화면</span><button class="shot-toggle" id="featured-shot-toggle" type="button" aria-label="선택한 게임의 다른 실제 화면 보기">다른 장면 <span aria-hidden="true">↔</span></button></div>
+          <span class="art-action" id="art-action" aria-hidden="true">DRAG.<br>BOUNCE.<br>AGAIN.</span>
+        </div>
+        <div class="featured-action"><p class="featured-hook" id="selected-hook">벽을 돌려.<br><em>콤보를 터뜨려.</em></p><p id="selected-desc">드래그 하나로 공의 길을 바꾸는 60초 아케이드.<br>생각보다 바빠지는 손끝을 만나보세요.</p></div>
+        <div class="featured-links"><a id="hero-store" class="hero-install" href="https://play.google.com/store/apps/details?id=com.mhaha.spinpop&amp;hl=ko" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 9L4 21Z"/></svg><span id="hero-store-text">SPINPOP 설치</span><span aria-hidden="true">↗</span></a><a id="hero-video" class="hero-video" href="https://www.youtube.com/watch?v=b8_XCU7r028" target="_blank" rel="noopener noreferrer" aria-label="SpinPop 실제 플레이 영상 보기 (25초, YouTube 새 창)"><span class="mini-video"><img id="hero-video-thumb" src="assets/spinpop-video.jpg" width="686" height="386" alt=""><span aria-hidden="true">▶</span></span><span>영상 보기<small id="hero-video-duration">0:25</small></span></a></div>
+        <p class="featured-note" id="hero-store-note">Google Play · 무료 다운로드 · 광고 포함</p>
       </div>
-      <div class="hero-bottom"><span>MADE TO BE PLAYED.</span><span>두 개의 시작, 그리고 다음 재미 <span aria-hidden="true">↘</span></span></div>
+      <p class="selector-status visually-hidden" id="selection-status" role="status" aria-live="polite" aria-atomic="true">선택한 게임: SpinPop</p>
+    </section>
+
+    <section class="playlab" id="playlab" aria-labelledby="playlab-title">
+      <div class="lab-copy"><p class="eyebrow">DON'T JUST SCROLL. TRY A BOUNCE.</p><h2 id="playlab-title">손끝으로,<br><span>한 번 더.</span></h2><p class="lab-intro">벽을 돌리면 공의 길이 달라집니다.<br>각도를 바꿔 타깃에 닿으면 콤보!</p><p class="lab-disclosure">SpinPop의 반사 감각에서 착안한 웹 체험입니다.<br>실제 앱 플레이는 위의 게임 화면과 영상에서 확인하세요.</p><a href="#spinpop" class="text-link">SpinPop 더 알아보기 <span aria-hidden="true">↗</span></a></div>
+      <div class="lab-machine">
+        <div class="lab-scoreboard"><span><small>WEB PLAYLAB</small><strong id="lab-mode">반사 실험</strong></span><span><small>COMBO</small><output id="lab-combo">0</output></span><span><small>ROUND</small><output id="lab-time">12.0</output></span></div>
+        <div class="lab-canvas-wrap"><canvas id="lab-canvas" width="512" height="512" tabindex="0" aria-label="회전하는 벽 안에서 공을 반사해 타깃을 맞히는 웹 체험" aria-describedby="lab-instructions">캔버스가 보이지 않으면 위에서 실제 게임 영상과 설치 링크를 이용할 수 있습니다.</canvas><p id="lab-hint">벽을 돌려 타깃을 맞혀보세요.</p></div>
+        <div class="lab-buttons"><button id="lab-start" class="lab-start" type="button">12초 시작 <span aria-hidden="true">↗</span></button><button id="lab-pause" type="button">멈추기</button><button id="lab-step" type="button">공 보내기</button></div>
+        <div class="lab-angle-controls"><button id="lab-left" type="button" aria-label="벽을 왼쪽으로 돌리기">↶</button><label for="lab-angle"><span>벽 회전</span><input id="lab-angle" type="range" min="0" max="360" value="0" step="1" aria-label="벽 회전 각도"></label><button id="lab-right" type="button" aria-label="벽을 오른쪽으로 돌리기">↷</button></div>
+        <p class="lab-instructions" id="lab-instructions">드래그 또는 ← → 키로 회전 · Space 시작/멈춤 · Esc 멈춤</p><p class="lab-status" id="lab-status" role="status" aria-live="polite" aria-atomic="true">직접 돌리면 감이 옵니다. 준비됐나요?</p>
+      </div>
     </section>
 
     <section class="games" id="games" aria-labelledby="games-title">
@@ -88,7 +103,7 @@
           <div class="game-title"><img src="assets/math-icon.webp" alt="" width="64" height="64" loading="lazy"><h3 id="math-title">산수 지구 방위대</h3></div>
           <p class="game-hook">정답 하나가,<br>지구를 구한다.</p>
           <p class="game-description">내려오는 산수식의 답을 입력하면 로켓 발사! 연속 정답으로 콤보를 잇고, 외계인 동료와 보스에 도전하세요. 매일의 계산이 우주 임무가 됩니다.</p>
-          <p class="game-origin">반복 계산을 지루해하는 아이가 조금 더 즐겁게 연습했으면 하는 아빠의 마음으로 만들었습니다.</p>
+          <p class="game-origin">AI와 함께 만든 게임입니다. 반복 계산을 지루해하는 아이가 조금 더 즐겁게 연습했으면 하는 아빠의 마음으로 만들었습니다.</p>
           <ul class="feature-list"><li><span>PRACTICE</span> 사칙연산을 내 단계에 맞게</li><li><span>ACTION</span> 콤보·아이템·피버·보스전</li><li><span>GROW</span> 학습 기록 확인과 동료 수집</li></ul>
           <div class="teacher-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5Zm4 4v5c3 2 7 2 10 0v-5M21 9v8"/></svg><div><strong>Google Play 교사 추천</strong><span>스토어에 표시된 교사 추천 배지</span></div></div>
           <a class="button button-purple store-link" href="https://play.google.com/store/apps/details?id=com.mhaha.sansudefense&amp;hl=ko" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 9L4 21Z"/></svg>Google Play에서 설치 <span aria-hidden="true">↗</span></a>

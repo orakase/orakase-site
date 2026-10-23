@@ -1,8 +1,34 @@
 'use strict';
+
 const galleries = {
   spinpop: { title: 'SPINPOP', prefix: 'spinpop', labels: ['기본 플레이', '콤보', '피버 모드', '일일 도전', '공 스킨', '사각 벽 스킨', '업적'] },
   math: { title: '산수 지구 방위대', prefix: 'math', labels: ['기본 플레이', '아이템', '피버 모드', '보스전', '연습 설정', '외계인 동료', '학습 기록', '스킨'] }
 };
+const featured = {
+  spinpop: {
+    title: 'SPINPOP', kicker: 'NEON ARCADE · ANDROID',
+    hook: '벽을 돌려.<br><em>콤보를 터뜨려.</em>', description: '드래그 하나로 공의 길을 바꾸는 60초 아케이드. 생각보다 바빠지는 손끝을 만나보세요.',
+    main: 'assets/spinpop-01.webp', next: 'assets/spinpop-03.webp',
+    mainAlt: 'SpinPop 기본 플레이의 실제 앱 화면', nextAlt: 'SpinPop 피버 모드의 실제 앱 화면',
+    store: 'https://play.google.com/store/apps/details?id=com.mhaha.spinpop&hl=ko', storeText: 'SPINPOP 설치',
+    note: 'Google Play · 무료 다운로드 · 광고 포함',
+    video: 'https://www.youtube.com/watch?v=b8_XCU7r028', videoLabel: 'SpinPop 플레이 영상',
+    thumb: 'assets/spinpop-video.jpg', duration: '0:25', word: 'SPIN.', action: 'DRAG.\nBOUNCE.\nAGAIN.',
+    status: '선택한 게임: SpinPop'
+  },
+  math: {
+    title: '산수 지구\n방위대', kicker: 'MATH ACTION · ANDROID',
+    hook: '정답을 맞혀.<br><em>로켓을 쏴.</em>', description: '내려오는 산수식의 답을 입력하면 로켓 발사! 정답 하나로 지구를 지켜보세요.',
+    main: 'assets/math-01.webp', next: 'assets/math-03.webp',
+    mainAlt: '산수 지구 방위대 기본 플레이의 실제 앱 화면', nextAlt: '산수 지구 방위대 피버 모드의 실제 앱 화면',
+    store: 'https://play.google.com/store/apps/details?id=com.mhaha.sansudefense&hl=ko', storeText: '산수 지구 방위대 설치',
+    note: 'Google Play · 무료 다운로드 · 광고 및 인앱 구매 포함',
+    video: 'https://www.youtube.com/watch?v=lQX4FWV2WUM', videoLabel: '산수 지구 방위대 소개 영상',
+    thumb: 'assets/math-intro-lQX4FWV2WUM.jpg', duration: '3:50', word: 'MATH.', action: 'SOLVE.\nSHOOT.\nSAVE.',
+    status: '선택한 게임: 산수 지구 방위대'
+  }
+};
+
 const dialog = document.querySelector('.lightbox');
 const galleryImage = document.querySelector('#gallery-image');
 let currentGallery = 'spinpop';
@@ -11,7 +37,7 @@ let opener;
 function renderGallery() {
   const gallery = galleries[currentGallery];
   galleryImage.src = `assets/${gallery.prefix}-${String(currentIndex + 1).padStart(2, '0')}.webp`;
-  galleryImage.alt = `${gallery.title} — ${gallery.labels[currentIndex]}`;
+  galleryImage.alt = `${gallery.title} · ${gallery.labels[currentIndex]}`;
   document.querySelector('#gallery-title').textContent = `${gallery.title} · ${gallery.labels[currentIndex]}`;
   document.querySelector('#gallery-position').textContent = `${currentIndex + 1} / ${gallery.labels.length}`;
 }
@@ -19,15 +45,13 @@ function moveGallery(step) {
   currentIndex = (currentIndex + step + galleries[currentGallery].labels.length) % galleries[currentGallery].labels.length;
   renderGallery();
 }
-document.querySelectorAll('[data-gallery]').forEach(button => {
-  button.addEventListener('click', () => {
-    opener = button;
-    currentGallery = button.dataset.gallery;
-    currentIndex = Number(button.dataset.index);
-    renderGallery();
-    dialog.showModal();
-  });
-});
+document.querySelectorAll('[data-gallery]').forEach(button => button.addEventListener('click', () => {
+  opener = button;
+  currentGallery = button.dataset.gallery;
+  currentIndex = Number(button.dataset.index);
+  renderGallery();
+  dialog.showModal();
+}));
 document.querySelector('#gallery-close').addEventListener('click', () => dialog.close());
 document.querySelector('#gallery-prev').addEventListener('click', () => moveGallery(-1));
 document.querySelector('#gallery-next').addEventListener('click', () => moveGallery(1));
@@ -41,147 +65,134 @@ dialog.addEventListener('click', event => {
   const bounds = dialog.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
 });
-document.querySelector('#year').textContent = new Date().getFullYear();
+const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();
 
-// Deliberate presses get a local response. No tracking, sound, or animation loop.
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const pressTargets = '.button, .screen-button, .icon-button, .idea-button, .hero-downloads a, .video-card, .scene-button';
-document.querySelectorAll(pressTargets).forEach(target => {
-  target.addEventListener('pointerdown', event => {
-    if (event.isPrimary && event.button === 0) target.classList.add('is-pressed');
-  });
-  target.addEventListener('pointercancel', () => target.classList.remove('is-pressed'));
-  target.addEventListener('pointerleave', () => target.classList.remove('is-pressed'));
-  target.addEventListener('blur', () => target.classList.remove('is-pressed'));
-  target.addEventListener('keydown', event => {
-    if (!event.repeat && (event.key === 'Enter' || (event.key === ' ' && target.tagName === 'BUTTON'))) target.classList.add('is-pressed');
-  });
-  target.addEventListener('keyup', () => target.classList.remove('is-pressed'));
-});
-document.addEventListener('pointerup', () => {
-  document.querySelectorAll('.is-pressed').forEach(target => target.classList.remove('is-pressed'));
-});
+const selector = document.querySelector('.game-selector[role="tablist"]');
+const tabs = [...document.querySelectorAll('[data-featured-game]')];
+const panel = document.querySelector('#featured-panel');
+const selectionStatus = document.querySelector('#selection-status');
+const featuredScreen = document.querySelector('.actual-screen');
+let selectedGame = panel.dataset.game === 'math' ? 'math' : 'spinpop';
+let sceneTimer = 0;
+let sceneChangeCount = { spinpop: 0, math: 0 };
 
-// An opening sequence and a single, real-image dissolve. No carousel loop.
-const heroStage = document.querySelector('.hero-stage');
-const heroSceneButton = document.querySelector('#hero-scene-next');
-let heroTimer;
-let heroAutoPlayed = false;
-function showHeroScene(scene) {
-  heroStage.dataset.scene = String(scene);
-  document.querySelector('.stage-scene-number').textContent = `SCENE 0${scene + 1} / 02`;
-  document.querySelector('#hero-scene-status').textContent = scene === 1
-    ? '현재 장면: 두 게임의 피버 모드.'
-    : '현재 장면: SpinPop 콤보와 산수 지구 방위대 기본 플레이.';
-  heroStage.querySelector('.phone-spin .hero-screen>img').alt = `SpinPop ${scene === 1 ? '피버 모드' : '콤보'} 실제 플레이 화면`;
-  heroStage.querySelector('.phone-math .hero-screen>img').alt = `산수 지구 방위대 ${scene === 1 ? '피버 모드' : '기본'} 실제 플레이 화면`;
-}
-function scheduleHeroScene() {
-  if (heroAutoPlayed || motionPreference.matches || document.hidden) return;
-  clearTimeout(heroTimer);
-  heroTimer = setTimeout(() => {
-    if (motionPreference.matches || document.hidden) return;
-    heroAutoPlayed = true;
-    showHeroScene(1);
-  }, 1900);
-}
-heroSceneButton.addEventListener('click', () => {
-  clearTimeout(heroTimer);
-  heroAutoPlayed = true;
-  showHeroScene(Number(heroStage.dataset.scene) === 0 ? 1 : 0);
-});
-document.querySelectorAll('[data-select-game]').forEach(control => {
-  control.addEventListener('click', () => {
-    const game = control.dataset.selectGame;
-    if (heroStage.dataset.game === game) return;
-    clearTimeout(heroTimer);
-    heroAutoPlayed = true;
-    const figures = [...heroStage.querySelectorAll('.hero-phone')];
-    figures.forEach(figure => figure.getAnimations().forEach(animation => animation.cancel()));
-    const previous = figures.map(figure => figure.getBoundingClientRect());
-    heroStage.dataset.game = game;
-    document.querySelectorAll('[data-select-game]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.selectGame === game)));
-    if (!motionPreference.matches) {
-      figures.forEach((figure, index) => {
-        const next = figure.getBoundingClientRect();
-        const before = previous[index];
-        figure.animate([
-          { transformOrigin: '0 0', transform: `translate(${before.left - next.left}px,${before.top - next.top}px) scale(${before.width / next.width},${before.height / next.height})` },
-          { transformOrigin: '0 0', transform: 'none' }
-        ], { duration: 850, easing: 'cubic-bezier(.16,1,.3,1)' });
-      });
-    }
-    document.querySelector('#hero-scene-status').textContent = `주 화면: ${game === 'math' ? '산수 지구 방위대' : 'SpinPop'}. 실제 플레이 장면을 크게 보고 있습니다.`;
-  });
-});
-scheduleHeroScene();
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    clearTimeout(heroTimer);
-    previewStates.forEach(state => {
-      clearTimeout(state.timer);
-      state.request++;
-      state.image.getAnimations().forEach(animation => animation.cancel());
-    });
-  } else {
-    if (heroStage.getBoundingClientRect().bottom > 0) scheduleHeroScene();
-    previewStates.forEach(schedulePreview);
+function setFeatured(game, { focus = false, announce = true } = {}) {
+  if (!featured[game] || game === selectedGame) {
+    if (focus) tabs.find(tab => tab.dataset.featuredGame === selectedGame)?.focus();
+    return;
   }
+  clearTimeout(sceneTimer);
+  selectedGame = game;
+  const data = featured[game];
+  panel.dataset.game = game;
+  panel.setAttribute('aria-labelledby', game === 'math' ? 'choose-math' : 'choose-spinpop');
+  panel.classList.remove('scene-enter', 'scene-enter-spinpop', 'scene-enter-math');
+  if (!motionPreference.matches) {
+    panel.classList.add('scene-enter', `scene-enter-${game}`);
+    setTimeout(() => panel.classList.remove('scene-enter', `scene-enter-${game}`), 900);
+  }
+  tabs.forEach(tab => {
+    const isSelected = tab.dataset.featuredGame === game;
+    tab.setAttribute('aria-selected', String(isSelected));
+    tab.tabIndex = isSelected ? 0 : -1;
+  });
+  if (focus) tabs.find(tab => tab.dataset.featuredGame === game)?.focus();
+  document.querySelector('#featured-title').textContent = data.title;
+  document.querySelector('#selected-kicker').textContent = data.kicker;
+  document.querySelector('#selected-hook').innerHTML = data.hook;
+  document.querySelector('#selected-desc').textContent = data.description;
+  document.querySelector('#art-word').textContent = data.word;
+  document.querySelector('#art-action').textContent = data.action;
+  const main = document.querySelector('#featured-shot-main');
+  const next = document.querySelector('#featured-shot-next');
+  main.src = data.main;
+  main.alt = data.mainAlt;
+  main.setAttribute('aria-hidden', 'false');
+  next.src = data.next;
+  next.alt = data.nextAlt;
+  next.setAttribute('aria-hidden', 'true');
+  featuredScreen.classList.remove('is-alt');
+  const store = document.querySelector('#hero-store');
+  store.href = data.store;
+  store.querySelector('#hero-store-text').textContent = data.storeText;
+  document.querySelector('#hero-store-note').textContent = data.note;
+  const video = document.querySelector('#hero-video');
+  video.href = data.video;
+  video.setAttribute('aria-label', `${data.videoLabel} (${data.duration}, YouTube 새 창)`);
+  document.querySelector('#hero-video-thumb').src = data.thumb;
+  document.querySelector('#hero-video-duration').textContent = data.duration;
+  if (announce) selectionStatus.textContent = data.status;
+  scheduleFeaturedScene(game);
+}
+
+function scheduleFeaturedScene(game) {
+  clearTimeout(sceneTimer);
+  if (motionPreference.matches || document.hidden || sceneChangeCount[game] > 0) return;
+  sceneTimer = setTimeout(() => {
+    if (document.hidden || motionPreference.matches || selectedGame !== game || sceneChangeCount[game] > 0) return;
+    changeFeaturedScene(true);
+  }, 1800);
+}
+function changeFeaturedScene(automatic = false) {
+  if (automatic && (motionPreference.matches || document.hidden || sceneChangeCount[selectedGame] > 0)) return;
+  clearTimeout(sceneTimer);
+  const main = document.querySelector('#featured-shot-main');
+  const next = document.querySelector('#featured-shot-next');
+  const isAlt = !featuredScreen.classList.contains('is-alt');
+  featuredScreen.classList.toggle('is-alt', isAlt);
+  main.setAttribute('aria-hidden', String(isAlt));
+  next.setAttribute('aria-hidden', String(!isAlt));
+  sceneChangeCount[selectedGame] += 1;
+}
+document.querySelector('#featured-shot-toggle').addEventListener('click', () => changeFeaturedScene());
+selector.addEventListener('click', event => {
+  const tab = event.target.closest('[data-featured-game]');
+  if (tab && selector.contains(tab)) setFeatured(tab.dataset.featuredGame);
+});
+selector.addEventListener('keydown', event => {
+  const current = event.target.closest('[data-featured-game]');
+  if (!current) return;
+  let targetIndex = tabs.indexOf(current);
+  if (event.key === 'ArrowRight' || event.key === 'ArrowDown') targetIndex = (targetIndex + 1) % tabs.length;
+  else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') targetIndex = (targetIndex - 1 + tabs.length) % tabs.length;
+  else if (event.key === 'Home') targetIndex = 0;
+  else if (event.key === 'End') targetIndex = tabs.length - 1;
+  else return;
+  event.preventDefault();
+  setFeatured(tabs[targetIndex].dataset.featuredGame, { focus: true });
+});
+document.addEventListener('visibilitychange', () => {
+  clearTimeout(sceneTimer);
+  if (!document.hidden) scheduleFeaturedScene(selectedGame);
+});
+motionPreference.addEventListener?.('change', event => {
+  if (event.matches) clearTimeout(sceneTimer);
+  else scheduleFeaturedScene(selectedGame);
 });
 
-const previewStates = [];
+// The gallery preview controls update their real image and index together.
 document.querySelectorAll('[data-preview-switch]').forEach(control => {
-  const visual = control.closest('.game-visual');
-  const screen = visual.querySelector('.featured-screen');
+  const screen = control.closest('.game-visual').querySelector('.featured-screen');
   const image = screen.querySelector('img');
   const key = control.dataset.previewSwitch;
   const choices = key === 'spinpop' ? [0, 2] : [2, 3];
-  const state = { visual, screen, image, key, choices, timer: null, request: 0, manual: false, autoPlayed: false };
-  previewStates.push(state);
-  async function switchScene(automatic = false) {
-    const request = ++state.request;
-    const index = Number(screen.dataset.index) === choices[0] ? choices[1] : choices[0];
-    const next = new Image();
-    next.src = `assets/${galleries[key].prefix}-${String(index + 1).padStart(2, '0')}.webp`;
-    try { await next.decode(); } catch { return; }
-    if (request !== state.request || document.hidden || (automatic && (motionPreference.matches || state.manual))) return false;
-    image.src = next.src;
-    image.alt = `${galleries[key].title} — ${galleries[key].labels[index]}`;
+  control.addEventListener('click', async () => {
+    const oldIndex = Number(screen.dataset.index);
+    const index = oldIndex === choices[0] ? choices[1] : choices[0];
+    const source = `assets/${galleries[key].prefix}-${String(index + 1).padStart(2, '0')}.webp`;
+    const candidate = new Image();
+    candidate.src = source;
+    try { await candidate.decode(); } catch { return; }
+    // Ignore stale decodes if a later click already committed a newer screen.
+    if (Number(screen.dataset.index) !== oldIndex) return;
+    image.src = source;
+    image.alt = `${galleries[key].title} · ${galleries[key].labels[index]}`;
     screen.dataset.index = String(index);
     screen.setAttribute('aria-label', `${galleries[key].title} ${galleries[key].labels[index]} 화면 크게 보기`);
-    if (!motionPreference.matches) {
-      image.getAnimations().forEach(animation => animation.cancel());
-      image.animate([{ opacity: .3, scale: 1.025 }, { opacity: 1, scale: 1 }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
-    }
-    return true;
-  }
-  state.switchScene = switchScene;
-  control.addEventListener('click', () => {
-    state.manual = true;
-    clearTimeout(state.timer);
-    switchScene();
-  });
-  visual.addEventListener('focusin', () => {
-    visual.classList.remove('visual-pending');
-    state.manual = true;
-    clearTimeout(state.timer);
   });
 });
-
-function schedulePreview(state) {
-  clearTimeout(state.timer);
-  if (state.manual || state.autoPlayed || motionPreference.matches || document.hidden) return;
-  const rect = state.visual.getBoundingClientRect();
-  if (rect.bottom <= 0 || rect.top >= innerHeight) return;
-  state.timer = setTimeout(async () => {
-    const currentRect = state.visual.getBoundingClientRect();
-    if (currentRect.bottom <= 0 || currentRect.top >= innerHeight) return;
-    if (await state.switchScene(true)) {
-      state.autoPlayed = true;
-      visualObserver?.unobserve(state.visual);
-    }
-  }, 1400);
-}
 
 const ideaLab = document.querySelector('.idea-lab');
 const ideaButton = document.querySelector('.idea-button');
@@ -197,63 +208,29 @@ ideaButton.addEventListener('click', () => {
   if (motionPreference.matches) return;
   ideaBusy = true;
   ideaLab.classList.add('is-popping');
+  setTimeout(() => { ideaLab.classList.remove('is-popping'); ideaBusy = false; }, 500);
 });
 ideaLab.querySelector('.tile-front').addEventListener('animationend', () => {
   ideaLab.classList.remove('is-popping');
   ideaBusy = false;
 });
 
-// Chapters connect through one-time entrances, without controlling scrolling.
-let revealObserver;
-let visualObserver;
-function stopMotion() {
-  clearTimeout(heroTimer);
-  heroStage.querySelectorAll('.hero-phone').forEach(figure => figure.getAnimations().forEach(animation => animation.cancel()));
-  revealObserver?.disconnect();
-  visualObserver?.disconnect();
-  previewStates.forEach(state => {
-    clearTimeout(state.timer);
-    state.request++;
-    state.image.getAnimations().forEach(animation => animation.cancel());
+const pressTargets = '.button, .screen-button, .icon-button, .idea-button, .hero-store, .hero-video, .video-card, .scene-button';
+document.querySelectorAll(pressTargets).forEach(target => {
+  target.addEventListener('pointerdown', event => { if (event.isPrimary && event.button === 0) target.classList.add('is-pressed'); });
+  target.addEventListener('pointercancel', () => target.classList.remove('is-pressed'));
+  target.addEventListener('pointerleave', () => target.classList.remove('is-pressed'));
+  target.addEventListener('blur', () => target.classList.remove('is-pressed'));
+  target.addEventListener('keydown', event => {
+    if (!event.repeat && (event.key === 'Enter' || (event.key === ' ' && target.tagName === 'BUTTON'))) target.classList.add('is-pressed');
   });
-  document.querySelectorAll('.enter-pending').forEach(target => target.classList.remove('enter-pending'));
-  document.querySelectorAll('.visual-pending').forEach(target => target.classList.remove('visual-pending'));
-  ideaLab.classList.remove('is-popping');
-  ideaBusy = false;
+  target.addEventListener('keyup', () => target.classList.remove('is-pressed'));
+});
+document.addEventListener('pointerup', () => document.querySelectorAll('.is-pressed').forEach(target => target.classList.remove('is-pressed')));
+
+document.querySelector('#featured-shot-next').alt = featured[selectedGame].nextAlt;
+if (!motionPreference.matches) {
+  panel.classList.add('scene-enter', `scene-enter-${selectedGame}`);
+  setTimeout(() => panel.classList.remove('scene-enter', 'scene-enter-spinpop', 'scene-enter-math'), 900);
 }
-if (!motionPreference.matches && 'IntersectionObserver' in window) {
-  revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.remove('enter-pending');
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
-  document.querySelectorAll('.section-heading, .next-copy, .story, .contact').forEach(target => {
-    if (target.getBoundingClientRect().top <= window.innerHeight + 24) return;
-    target.classList.add('enter-pending');
-    revealObserver.observe(target);
-    target.addEventListener('focusin', () => {
-      target.classList.remove('enter-pending');
-      revealObserver.unobserve(target);
-    }, { once: true });
-  });
-  visualObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      const state = previewStates.find(candidate => candidate.visual === entry.target);
-      if (!entry.isIntersecting) {
-        clearTimeout(state.timer);
-        if (!state.manual) state.request++;
-        return;
-      }
-      entry.target.classList.remove('visual-pending');
-      if (state.manual || state.autoPlayed) visualObserver.unobserve(entry.target);
-      else schedulePreview(state);
-    });
-  }, { threshold: .22 });
-  previewStates.forEach(state => {
-    if (state.visual.getBoundingClientRect().top > innerHeight) state.visual.classList.add('visual-pending');
-    visualObserver.observe(state.visual);
-  });
-}
-motionPreference.addEventListener('change', event => { if (event.matches) stopMotion(); });
+scheduleFeaturedScene(selectedGame);

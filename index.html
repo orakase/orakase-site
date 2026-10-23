@@ -20,8 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>ORAKASE 오라카세 — 작은 화면에, 큰 재미를.</title>
   <link rel="icon" href="assets/orakase-logo-on-dark.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="app.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -33,17 +33,17 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ORAKASE GAME STUDIO</p>
-        <h1 id="hero-title">작은 화면에,<br><span>큰 재미를.</span></h1>
+        <h1 id="hero-title"><span class="title-line"><span>작은 화면에,</span></span><span class="title-line"><span>큰 재미를<span class="title-period">.</span></span></span></h1>
         <p class="hero-description">각도를 읽는 손끝부터<br>지구를 지키는 정답 하나까지.<br>오늘도, 다음 플레이를 만듭니다.</p>
         <a class="button button-lime" href="#games">나의 다음 게임 찾기 <span aria-hidden="true">↓</span></a>
         <div class="hero-downloads" aria-label="Android 게임 바로 설치"><a href="https://play.google.com/store/apps/details?id=com.mhaha.spinpop&amp;hl=ko" target="_blank" rel="noopener noreferrer" aria-label="SpinPop Google Play 설치 페이지 새 창">SPINPOP <span aria-hidden="true">↗</span></a><a href="https://play.google.com/store/apps/details?id=com.mhaha.sansudefense&amp;hl=ko" target="_blank" rel="noopener noreferrer" aria-label="산수 지구 방위대 Google Play 설치 페이지 새 창">산수 지구 방위대 <span aria-hidden="true">↗</span></a></div>
       </div>
-      <div class="hero-stage" aria-label="두 게임의 실제 스토어 화면">
-        <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
-        <span class="stage-cross cross-one" aria-hidden="true">✦</span><span class="stage-cross cross-two" aria-hidden="true">+</span>
-        <figure class="hero-phone phone-math"><img src="assets/math-01.webp" width="720" height="1280" alt="산수 지구 방위대: 산수식을 풀어 로켓을 발사하는 실제 플레이 화면" fetchpriority="high"><figcaption><span class="tiny-dot purple"></span> 산수 지구 방위대</figcaption></figure>
-        <figure class="hero-phone phone-spin"><img src="assets/spinpop-02.webp" width="720" height="1280" alt="SpinPop: 사각 벽 안에서 공을 튕기며 콤보를 잇는 실제 플레이 화면" fetchpriority="high"><figcaption><span class="tiny-dot"></span> SPINPOP</figcaption></figure>
-        <div class="play-stamp" aria-hidden="true"><span>LESS SCROLL.</span><svg viewBox="0 0 36 36"><path d="m12 7 17 11-17 11Z"/></svg><span>MORE PLAY.</span></div>
+      <div class="hero-stage" data-scene="0" data-game="spinpop" aria-label="두 게임의 실제 플레이 화면 쇼케이스">
+        <p class="stage-edition">게임 화면을 눌러, 다음 플레이를 골라보세요.</p>
+        <figure class="hero-phone phone-spin"><div class="hero-screen"><img src="assets/spinpop-02.webp" width="720" height="1280" alt="SpinPop 실제 플레이 화면" fetchpriority="high"><img class="scene-alternate" src="assets/spinpop-03.webp" width="720" height="1280" alt="" aria-hidden="true"></div><figcaption><span>01 / SPINPOP</span><span class="tiny-dot"></span></figcaption><button class="hero-game-select" type="button" data-select-game="spinpop" aria-label="SpinPop을 주 화면으로 보기" aria-pressed="true"></button></figure>
+        <figure class="hero-phone phone-math"><div class="hero-screen"><img src="assets/math-01.webp" width="720" height="1280" alt="산수 지구 방위대 실제 플레이 화면" fetchpriority="high"><img class="scene-alternate" src="assets/math-03.webp" width="720" height="1280" alt="" aria-hidden="true"></div><figcaption><span>02 / 산수 지구 방위대</span><span class="tiny-dot purple"></span></figcaption><button class="hero-game-select" type="button" data-select-game="math" aria-label="산수 지구 방위대를 주 화면으로 보기" aria-pressed="false"></button></figure>
+        <div class="stage-controls"><span class="stage-scene-number" aria-hidden="true">SCENE 01 / 02</span><button class="scene-button" id="hero-scene-next" type="button" aria-label="두 게임의 다른 플레이 장면 보기" aria-describedby="hero-scene-status">다른 장면 보기 <span aria-hidden="true">↔</span></button></div>
+        <p class="visually-hidden" id="hero-scene-status" role="status" aria-live="polite" aria-atomic="true">현재 장면: SpinPop 콤보와 산수 지구 방위대 기본 플레이.</p>
       </div>
       <div class="hero-bottom"><span>MADE TO BE PLAYED.</span><span>두 개의 시작, 그리고 다음 재미 <span aria-hidden="true">↘</span></span></div>
     </section>
@@ -61,9 +61,10 @@
           <p class="store-note">무료 다운로드 · 광고 포함</p>
         </div>
         <div class="game-visual spin-visual">
-          <div class="visual-word" aria-hidden="true">SPIN.<br>POP.<br>FEVER.</div>
+          <div class="visual-word" aria-hidden="true">01</div>
+          <div class="preview-companion" aria-hidden="true"><img src="assets/spinpop-02.webp" width="720" height="1280" alt="" loading="lazy"></div>
           <button class="screen-button featured-screen" data-gallery="spinpop" data-index="0" aria-label="SpinPop 실제 화면 크게 보기"><img src="assets/spinpop-01.webp" width="720" height="1280" alt="SpinPop의 회전 사각 벽과 공 플레이" loading="lazy"><span class="expand-label">실제 화면 <span aria-hidden="true">↗</span></span></button>
-          <span class="visual-caption">ONE MORE ROUND. <span aria-hidden="true">✦</span></span>
+          <div class="visual-caption"><span>SPINPOP / ACTUAL PLAY</span><button class="scene-button preview-toggle" type="button" data-preview-switch="spinpop" aria-label="SpinPop 다른 플레이 화면 보기">장면 전환 <span aria-hidden="true">↔</span></button></div>
         </div>
         <a class="video-card" id="spinpop-video" href="https://www.youtube.com/watch?v=b8_XCU7r028" target="_blank" rel="noopener noreferrer" aria-label="SpinPop 영상 재생: SPINPOP | Not the ball. Spin the walls. (25초, YouTube 새 창)">
           <span class="video-thumbnail"><img src="assets/spinpop-video.jpg" width="686" height="386" alt="SpinPop 공식 영상 썸네일" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></svg></span><span class="video-duration">0:25</span></span>
@@ -94,10 +95,10 @@
           <p class="store-note">무료 다운로드 · 광고 및 인앱 구매 포함</p>
         </div>
         <div class="game-visual math-visual">
-          <div class="pixel-stars" aria-hidden="true">✦ <span>+</span> ✧</div>
-          <div class="visual-word" aria-hidden="true">SOLVE.<br>LAUNCH.<br>DEFEND.</div>
+          <div class="visual-word" aria-hidden="true">02</div>
+          <div class="preview-companion" aria-hidden="true"><img src="assets/math-01.webp" width="720" height="1280" alt="" loading="lazy"></div>
           <button class="screen-button featured-screen" data-gallery="math" data-index="2" aria-label="산수 지구 방위대 실제 화면 크게 보기"><img src="assets/math-03.webp" width="720" height="1280" alt="산수 지구 방위대 피버 모드의 로켓 발사 화면" loading="lazy"><span class="expand-label">실제 화면 <span aria-hidden="true">↗</span></span></button>
-          <span class="visual-caption">MISSION: MAKE MATH FUN. <span aria-hidden="true">✦</span></span>
+          <div class="visual-caption"><span>산수 지구 방위대 / ACTUAL PLAY</span><button class="scene-button preview-toggle" type="button" data-preview-switch="math" aria-label="산수 지구 방위대 다른 플레이 화면 보기">장면 전환 <span aria-hidden="true">↔</span></button></div>
         </div>
         <a class="video-card" id="math-video" href="https://www.youtube.com/watch?v=lQX4FWV2WUM" target="_blank" rel="noopener noreferrer" aria-label="산수 지구 방위대 소개 영상 재생: 구구단 외우기 싫어하는 아이, 계산 연습을 게임으로 바꿔봤습니다 (3분 50초, YouTube 새 창)">
           <span class="video-thumbnail"><img src="assets/math-intro-lQX4FWV2WUM.jpg" width="686" height="386" alt="산수 지구 방위대 소개 영상 썸네일" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></svg></span><span class="video-duration">3:50</span></span>

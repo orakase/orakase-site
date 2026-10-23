@@ -20,8 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>ORAKASE 오라카세 — 작은 화면에, 큰 재미를.</title>
   <link rel="icon" href="assets/orakase-logo-on-dark.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -34,7 +34,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ORAKASE GAME STUDIO</p>
         <h1 id="hero-title">작은 화면에,<br><span>큰 재미를.</span></h1>
-        <p class="hero-description">각도를 읽는 손끝부터<br>지구를 지키는 정답 하나까지.<br>일상에 플레이 한 조각을 더합니다.</p>
+        <p class="hero-description">각도를 읽는 손끝부터<br>지구를 지키는 정답 하나까지.<br>오늘도, 다음 플레이를 만듭니다.</p>
         <a class="button button-lime" href="#games">나의 다음 게임 찾기 <span aria-hidden="true">↓</span></a>
         <div class="hero-downloads" aria-label="Android 게임 바로 설치"><a href="https://play.google.com/store/apps/details?id=com.mhaha.spinpop&amp;hl=ko" target="_blank" rel="noopener noreferrer" aria-label="SpinPop Google Play 설치 페이지 새 창">SPINPOP <span aria-hidden="true">↗</span></a><a href="https://play.google.com/store/apps/details?id=com.mhaha.sansudefense&amp;hl=ko" target="_blank" rel="noopener noreferrer" aria-label="산수 지구 방위대 Google Play 설치 페이지 새 창">산수 지구 방위대 <span aria-hidden="true">↗</span></a></div>
       </div>
@@ -45,7 +45,7 @@
         <figure class="hero-phone phone-spin"><img src="assets/spinpop-02.webp" width="720" height="1280" alt="SpinPop: 사각 벽 안에서 공을 튕기며 콤보를 잇는 실제 플레이 화면" fetchpriority="high"><figcaption><span class="tiny-dot"></span> SPINPOP</figcaption></figure>
         <div class="play-stamp" aria-hidden="true"><span>LESS SCROLL.</span><svg viewBox="0 0 36 36"><path d="m12 7 17 11-17 11Z"/></svg><span>MORE PLAY.</span></div>
       </div>
-      <div class="hero-bottom"><span>MADE TO BE PLAYED.</span><span>두 게임, 서로 다른 즐거움 <span aria-hidden="true">↘</span></span></div>
+      <div class="hero-bottom"><span>MADE TO BE PLAYED.</span><span>두 개의 시작, 그리고 다음 재미 <span aria-hidden="true">↘</span></span></div>
     </section>
 
     <section class="games" id="games" aria-labelledby="games-title">
@@ -112,6 +112,26 @@
             <button class="screen-button" data-gallery="math" data-index="5" aria-label="산수 지구 방위대 외계인 동료 확대"><img src="assets/math-06.webp" width="720" height="1280" alt="문제를 풀며 만나는 외계인 동료" loading="lazy"></button>
             <button class="screen-button" data-gallery="math" data-index="6" aria-label="산수 지구 방위대 학습 기록 확대"><img src="assets/math-07.webp" width="720" height="1280" alt="문제 수와 정확도를 확인하는 학습 기록" loading="lazy"></button>
           </div>
+        </div>
+      </article>
+      <article class="next-game" id="next-game" aria-labelledby="next-game-title">
+        <div class="next-copy">
+          <div class="next-topline"><span class="game-number">03 / NEXT PLAY</span><span class="coming-soon">COMING SOON</span></div>
+          <p class="eyebrow">THE NEXT LITTLE BIG THING</p>
+          <h3 id="next-game-title">세 번째 게임을<br><span>만들고 있습니다.</span></h3>
+          <p class="next-description">아직은 비밀.<br>새로운 재미를 준비 중입니다.</p>
+          <p class="next-footnote">작은 아이디어에서, 다음 플레이까지.<br>오라카세의 실험은 계속됩니다.</p>
+        </div>
+        <div class="idea-lab" data-beat="0">
+          <div class="idea-art" aria-hidden="true">
+            <span class="idea-orbit"></span>
+            <span class="idea-tile tile-back">NEXT</span>
+            <span class="idea-tile tile-front"><span class="idea-spark">✳</span></span>
+            <span class="idea-dot dot-one"></span><span class="idea-dot dot-two"></span>
+            <span class="idea-plus">+</span>
+          </div>
+          <button class="idea-button" type="button" aria-describedby="idea-reaction"><span aria-hidden="true">↗</span> 한 번 톡!</button>
+          <p class="idea-reaction" id="idea-reaction" role="status" aria-live="polite" aria-atomic="true">작은 아이디어가, 다음 플레이로.</p>
         </div>
       </article>
     </section>

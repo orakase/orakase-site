@@ -42,3 +42,70 @@ dialog.addEventListener('click', event => {
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Deliberate presses get a local response. No tracking, sound, or animation loop.
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const pressTargets = '.button, .screen-button, .icon-button, .idea-button, .hero-downloads a, .video-card';
+document.querySelectorAll(pressTargets).forEach(target => {
+  target.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0) target.classList.add('is-pressed');
+  });
+  target.addEventListener('pointercancel', () => target.classList.remove('is-pressed'));
+  target.addEventListener('pointerleave', () => target.classList.remove('is-pressed'));
+  target.addEventListener('blur', () => target.classList.remove('is-pressed'));
+  target.addEventListener('keydown', event => {
+    if (!event.repeat && (event.key === 'Enter' || (event.key === ' ' && target.tagName === 'BUTTON'))) target.classList.add('is-pressed');
+  });
+  target.addEventListener('keyup', () => target.classList.remove('is-pressed'));
+});
+document.addEventListener('pointerup', () => {
+  document.querySelectorAll('.is-pressed').forEach(target => target.classList.remove('is-pressed'));
+});
+
+const ideaLab = document.querySelector('.idea-lab');
+const ideaButton = document.querySelector('.idea-button');
+const ideaReaction = document.querySelector('#idea-reaction');
+const ideaReactions = ['오, 뭔가 떠올랐어요!', '이런 재미는 어떨까요?', '다음 플레이를 상상하는 중.'];
+let ideaBeat = 0;
+let ideaBusy = false;
+ideaButton.addEventListener('click', () => {
+  if (ideaBusy) return;
+  ideaReaction.textContent = ideaReactions[ideaBeat % ideaReactions.length];
+  ideaBeat += 1;
+  ideaLab.dataset.beat = String(ideaBeat % 3);
+  if (motionPreference.matches) return;
+  ideaBusy = true;
+  ideaLab.classList.add('is-popping');
+});
+ideaLab.querySelector('.tile-front').addEventListener('animationend', () => {
+  ideaLab.classList.remove('is-popping');
+  ideaBusy = false;
+});
+
+// Only below-the-fold elements enter, once. Content stays visible without JS.
+let revealObserver;
+function stopMotion() {
+  revealObserver?.disconnect();
+  document.querySelectorAll('.reveal-pending').forEach(target => target.classList.remove('reveal-pending'));
+  ideaLab.classList.remove('is-popping');
+  ideaBusy = false;
+}
+if (!motionPreference.matches && 'IntersectionObserver' in window) {
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('reveal-pending');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.section-heading, .game, .next-game, .story, .contact').forEach(target => {
+    if (target.getBoundingClientRect().top <= window.innerHeight + 40) return;
+    target.classList.add('reveal-pending');
+    revealObserver.observe(target);
+    target.addEventListener('focusin', () => {
+      target.classList.remove('reveal-pending');
+      revealObserver.unobserve(target);
+    }, { once: true });
+  });
+}
+motionPreference.addEventListener('change', event => { if (event.matches) stopMotion(); });

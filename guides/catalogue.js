@@ -6,14 +6,19 @@
   if(!search||!select||!status)return;
   const groups=[...document.querySelectorAll('[data-catalogue-group]')];
   const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/[\s,]/g,'');
-  const entries=new Map(groups.map(group=>[group.id,[...group.querySelectorAll('.catalogue-entry')].map(card=>({card,text:normalize(card.textContent)}))]));
+  const sharedTerms=new Map(groups.map(group=>[group.id,normalize([...group.querySelectorAll('[data-shared-search]')].map(node=>node.textContent).join(' '))]));
+  const gradeRewards=new Map([...document.querySelectorAll('[data-reward-grade]')].map(node=>[node.dataset.rewardGrade,`확정 시 상점 별 ${node.dataset.rewardStars}`]));
+  const entries=new Map(groups.map(group=>[group.id,[...group.querySelectorAll('.catalogue-entry')].map(card=>{
+    const grade=card.querySelector('[data-alien-grade]')?.dataset.alienGrade;
+    return {card,text:normalize(card.textContent+' '+(gradeRewards.get(grade)||''))};
+  })]));
   const expanded=new Set();
   let timer=0;
   function apply(){
     const query=normalize(search.value);let matches=0,shown=0;
     for(const group of groups){
       const eligible=select.value==='all'||select.value===group.id;
-      const found=eligible?entries.get(group.id).filter(item=>!query||item.text.includes(query)):[];
+      const found=eligible?entries.get(group.id).filter(item=>!query||item.text.includes(query)||sharedTerms.get(group.id).includes(query)):[];
       const limit=expanded.has(group.id)?Infinity:(query?24:12);
       const visible=new Set(found.slice(0,limit).map(item=>item.card));
       for(const item of entries.get(group.id))item.card.hidden=!visible.has(item.card);

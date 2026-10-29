@@ -194,28 +194,7 @@ document.querySelectorAll('[data-preview-switch]').forEach(control => {
   });
 });
 
-const ideaLab = document.querySelector('.idea-lab');
-const ideaButton = document.querySelector('.idea-button');
-const ideaReaction = document.querySelector('#idea-reaction');
-const ideaReactions = ['오, 뭔가 떠올랐어요!', '이런 재미는 어떨까요?', '다음 플레이를 상상하는 중.'];
-let ideaBeat = 0;
-let ideaBusy = false;
-ideaButton.addEventListener('click', () => {
-  if (ideaBusy) return;
-  ideaReaction.textContent = ideaReactions[ideaBeat % ideaReactions.length];
-  ideaBeat += 1;
-  ideaLab.dataset.beat = String(ideaBeat % 3);
-  if (motionPreference.matches) return;
-  ideaBusy = true;
-  ideaLab.classList.add('is-popping');
-  setTimeout(() => { ideaLab.classList.remove('is-popping'); ideaBusy = false; }, 500);
-});
-ideaLab.querySelector('.tile-front').addEventListener('animationend', () => {
-  ideaLab.classList.remove('is-popping');
-  ideaBusy = false;
-});
-
-const pressTargets = '.button, .screen-button, .icon-button, .idea-button, .hero-store, .hero-video, .video-card, .scene-button';
+const pressTargets = '.button, .screen-button, .icon-button, .hero-store, .hero-video, .video-card, .scene-button, .next-loading';
 document.querySelectorAll(pressTargets).forEach(target => {
   target.addEventListener('pointerdown', event => { if (event.isPrimary && event.button === 0) target.classList.add('is-pressed'); });
   target.addEventListener('pointercancel', () => target.classList.remove('is-pressed'));

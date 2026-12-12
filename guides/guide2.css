@@ -229,3 +229,10 @@
   .guide-actions a,.guide-hero-media img{transition:none}
   .guide-actions a:hover{transform:none}
 }
+
+/* 첫 화면과 같은 제목 글꼴과 누르는 맛 */
+.guide-hero h1,.catalogue-identity h1,.guide-section h2,.catalogue-group-heading h2,.guide-close h2{font-family:var(--display);font-weight:700}
+.guide-section-label{font-family:var(--display);font-size:17px}
+.guide-actions .guide-install{box-shadow:0 6px 0 var(--red-deep)}
+.guide-actions .guide-install:hover{box-shadow:0 8px 0 var(--red-deep)}
+.guide-actions .guide-install:active{transform:translateY(5px);box-shadow:0 1px 0 var(--red-deep)}

@@ -33,3 +33,16 @@
   box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
   box.addEventListener('close', () => { if (opener) opener.focus(); });
 })();
+
+// 첫 화면의 두 휴대폰이 마우스를 따라 살짝 기운다.
+(() => {
+  const hero = document.querySelector('.hero');
+  const phones = document.querySelectorAll('.hero .phone');
+  if (!hero || !phones.length || !matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    phones.forEach(p => { p.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg'); p.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg'); });
+  });
+  hero.addEventListener('pointerleave', () => phones.forEach(p => { p.style.removeProperty('--rx'); p.style.removeProperty('--ry'); }));
+})();

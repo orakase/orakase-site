@@ -23,8 +23,9 @@
   <link rel="alternate" hreflang="ko" href="https://orakase.com/">
   <link rel="alternate" hreflang="en" href="https://orakase.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://orakase.com/">
-  <link rel="stylesheet" href="/home.css?v=1">
-  <script src="/home.js?v=1" defer></script>
+  <link rel="preload" href="/assets/fonts/GowunBatang-Bold.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/home.css?v=2">
+  <script src="/home.js?v=2" defer></script>
   <script src="/language.js?v=18" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "ORAKASE", "url": "https://orakase.com/", "logo": "https://orakase.com/assets/orakase-logo-on-dark.png", "email": "orakase83@gmail.com", "sameAs": ["https://www.threads.com/@orakase83", "https://x.com/orakase83"]}</script>
   
@@ -38,37 +39,43 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <p class="noren" aria-hidden="true"><span>O</span><span>RA</span><span>KA</span><span>SE</span></p>
       <div class="hero-copy">
         <p class="eyebrow">ORAKASE game studio</p>
-        <h1 id="hero-title">Come play.<br>Leave the fun <em>to us.</em></h1>
+        <h1 id="hero-title">Come play.<br>Leave the fun<br><em>to us.</em><span class="seal" aria-hidden="true" lang="ko"><i>오</i><i>라</i><i>카</i><i>세</i></span></h1>
         <p class="lead">We make, choose, and refine our games until they are something we can wholeheartedly recommend. Two Android games are out now.</p>
         <p class="hero-actions"><a class="btn btn-main" href="#games">See the games <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="#story">About the studio</a></p>
       </div>
       <div class="hero-shots" aria-label="Screenshots of both games">
         <figure class="phone phone-spin">
+          <span class="plate" aria-hidden="true">First course</span>
           <button type="button" class="shot" data-gallery="spinpop" data-index="0" aria-label="SpinPop gameplay: a ball hitting a target inside a tilted square arena, Enlarge"><img src="/assets/spinpop-01.webp" width="720" height="1280" alt="SpinPop gameplay: a ball hitting a target inside a tilted square arena" fetchpriority="high"></button>
           <figcaption><a href="#spinpop"><strong>SpinPop</strong><span>A 60-second wall-spinning arcade game</span></a></figcaption>
         </figure>
         <figure class="phone phone-math">
+          <span class="plate" aria-hidden="true">Second course</span>
           <button type="button" class="shot" data-gallery="math" data-index="0" aria-label="Math Earth Defense in Fever: rockets flying from a number keypad towards falling equations, Enlarge"><img src="/assets/math-03.webp" width="720" height="1280" alt="Math Earth Defense in Fever: rockets flying from a number keypad towards falling equations" fetchpriority="high"></button>
           <figcaption><a href="#math-earth-defense"><strong>Math Earth Defense</strong><span>Answer equations to fire rockets</span></a></figcaption>
         </figure>
       </div>
     </section>
 
+    <div class="ticker" aria-hidden="true"><p><span>Come play</span><span>Omakase</span><span>SpinPop</span><span>Math Earth Defense</span><span>Leave the fun to us</span><span>Come play</span><span>Omakase</span><span>SpinPop</span><span>Math Earth Defense</span><span>Leave the fun to us</span><span>Come play</span><span>Omakase</span><span>SpinPop</span><span>Math Earth Defense</span><span>Leave the fun to us</span><span>Come play</span><span>Omakase</span><span>SpinPop</span><span>Math Earth Defense</span><span>Leave the fun to us</span></p></div>
+
     <section class="games" id="games" aria-labelledby="games-title">
       <span id="choose" class="anchor-alias"></span>
-      <div class="sec-head"><p class="eyebrow">Games</p><h2 id="games-title">Two games you can play now</h2><p>Both are free to download on Google Play.</p></div>
+      <div class="sec-head"><p class="eyebrow">Today’s menu</p><h2 id="games-title">Two games you can play now</h2><p>Both are free to download on Google Play.</p></div>
       <div class="game-grid">
       <article class="game game-spin" id="spinpop" aria-labelledby="spinpop-title">
+        <p class="course"><span>First course</span><b aria-hidden="true">01</b></p>
         <header class="game-head">
           <img src="/assets/spinpop-icon.webp" width="64" height="64" alt="SpinPop app icon" loading="lazy">
           <div><h3 id="spinpop-title">SpinPop</h3><p class="tags"><span>Neon arcade</span><span>Android</span></p></div>
         </header>
-        <p class="game-hook">Rotate the walls, hit the targets.</p>
+        <p class="game-hook"><span>Rotate the walls, hit the targets.</span></p>
         <p class="game-desc">A 60-second arcade game. Drag to rotate the square arena, bounce the ball into targets, keep hitting to build a combo, and charge up Fever.</p>
-        <ul class="feats" aria-label="Features"><li><b>Drag</b>Drag anywhere on the screen</li><li><b>Fever</b>Build combos and trigger Fever</li><li><b>Collect</b>Collect ball skins and themes, and unlock achievements</li></ul>
-        
+        <ul class="feats" aria-label="Features"><li><b>Drag</b><i aria-hidden="true"></i><span>Drag anywhere on the screen</span></li><li><b>Fever</b><i aria-hidden="true"></i><span>Build combos and trigger Fever</span></li><li><b>Collect</b><i aria-hidden="true"></i><span>Collect ball skins and themes, and unlock achievements</span></li></ul>
+        <p class="origin" aria-hidden="true"></p>
         <div class="game-cta">
           <a class="btn btn-install" href="https://play.google.com/store/apps/details?id=com.mhaha.spinpop&amp;hl=ko" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 9L4 21Z"/></svg>Get it on Google Play <span aria-hidden="true">↗</span></a>
           <p class="note">Free download. Contains ads.</p>
@@ -83,13 +90,14 @@
         </div>
       </article>
       <article class="game game-math" id="math-earth-defense" aria-labelledby="math-earth-defense-title">
+        <p class="course"><span>Second course</span><b aria-hidden="true">02</b></p>
         <header class="game-head">
           <img src="/assets/math-icon.webp" width="64" height="64" alt="Math Earth Defense app icon" loading="lazy">
           <div><h3 id="math-earth-defense-title">Math Earth Defense</h3><p class="tags"><span>Math action</span><span>Android</span><span class="tag-badge" title="Teacher Approved badge shown on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5Zm4 4v5c3 2 7 2 10 0v-5M21 9v8"/></svg>Google Play Teacher Approved</span></p></div>
         </header>
-        <p class="game-hook">Solve equations to shoot down enemies.</p>
+        <p class="game-hook"><span>Solve equations to shoot down enemies.</span></p>
         <p class="game-desc">Enter answers to falling equations to fire rockets. Practise familiar operations or take on bosses in Official missions. Solve a collected alien’s puzzle to make it your companion.</p>
-        <ul class="feats" aria-label="Features"><li><b>Practise</b>Practise arithmetic at your level</li><li><b>Action</b>Combos, items, Fever, and bosses</li><li><b>Grow</b>Track your practice and collect companions</li></ul>
+        <ul class="feats" aria-label="Features"><li><b>Practise</b><i aria-hidden="true"></i><span>Practise arithmetic at your level</span></li><li><b>Action</b><i aria-hidden="true"></i><span>Combos, items, Fever, and bosses</span></li><li><b>Grow</b><i aria-hidden="true"></i><span>Track your practice and collect companions</span></li></ul>
         <p class="origin">It began with a child’s arithmetic practice. <a href="#story">Read the story <span aria-hidden="true">↓</span></a></p>
         <div class="game-cta">
           <a class="btn btn-install" href="https://play.google.com/store/apps/details?id=com.mhaha.sansudefense&amp;hl=ko" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 9L4 21Z"/></svg>Get it on Google Play <span aria-hidden="true">↗</span></a>
@@ -129,8 +137,8 @@
     </section>
 
     <section class="next" id="next-game" aria-label="Game in development">
-      <img src="/assets/lanternfall-preview.webp" width="920" height="430" alt="Lanternfall key art: a party carrying a lantern crosses a stone bridge while a giant hand and many eyes close in from the dark" loading="lazy" decoding="async">
-      <div><p class="next-tag">In development</p><h2>Lanternfall <span>Bring Them Home</span></h2><p>Our third game is in development. Look out for Lanternfall.</p></div>
+      <figure class="next-art"><img src="/assets/lanternfall-preview.webp" width="920" height="430" alt="Lanternfall key art: a party carrying a lantern crosses a stone bridge while a giant hand and many eyes close in from the dark" loading="lazy" decoding="async"><figcaption class="next-tag">In development</figcaption></figure>
+      <div><p class="eyebrow">Next course</p><h2>Lanternfall <span>Bring Them Home</span></h2><p>Our third game is in development. Look out for Lanternfall.</p></div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">

@@ -34,15 +34,45 @@
   box.addEventListener('close', () => { if (opener) opener.focus(); });
 })();
 
-// 첫 화면의 두 휴대폰이 마우스를 따라 살짝 기운다.
+// 첫 화면 무대: 두 휴대폰이 커서를 따라 천천히 기울고, 올린 쪽 게임 색으로 빛이 옮겨 가고,
+// 스크롤하면 기울기가 풀리며 서로 다른 빠르기로 떠오른다.
 (() => {
   const hero = document.querySelector('.hero');
-  const phones = document.querySelectorAll('.hero .phone');
-  if (!hero || !phones.length || !matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  hero.addEventListener('pointermove', e => {
-    const r = hero.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    phones.forEach(p => { p.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg'); p.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg'); });
+  const stage = document.querySelector('.hero-shots');
+  if (!hero || !stage) return;
+  const phones = [...stage.querySelectorAll('.phone')];
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (matchMedia('(hover:hover)').matches) phones.forEach(p => {
+    p.addEventListener('pointerenter', () => { stage.dataset.focus = p.classList.contains('phone-spin') ? 'spin' : 'math'; });
+    p.addEventListener('pointerleave', () => { delete stage.dataset.focus; });
   });
-  hero.addEventListener('pointerleave', () => phones.forEach(p => { p.style.removeProperty('--rx'); p.style.removeProperty('--ry'); }));
+  if (calm) return;
+  let tx = 0, ty = 0, x = 0, y = 0, sc = 0, scNow = 0, running = false;
+  const frame = () => {
+    x += (tx - x) * .07; y += (ty - y) * .07; scNow += (sc - scNow) * .12;
+    phones.forEach((p, i) => {
+      p.style.setProperty('--ry', (x * 16).toFixed(2) + 'deg');
+      p.style.setProperty('--rx', (-y * 11).toFixed(2) + 'deg');
+      p.style.setProperty('--gx', (50 + x * 90).toFixed(1) + '%');
+      p.style.setProperty('--gy', (20 + y * 70).toFixed(1) + '%');
+      p.style.setProperty('--k', (1 - scNow).toFixed(3));
+      p.style.setProperty('--py', (-scNow * (i ? 26 : 64)).toFixed(1) + 'px');
+    });
+    running = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(sc - scNow) > .002;
+    if (running) requestAnimationFrame(frame);
+  };
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; kick();
+    });
+    hero.addEventListener('pointerleave', () => { tx = ty = 0; kick(); });
+  }
+  const onScroll = () => {
+    const r = stage.getBoundingClientRect();
+    sc = Math.min(1, Math.max(0, (innerHeight * .78 - r.top) / (innerHeight * .7))); kick();
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();

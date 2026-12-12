@@ -2,7 +2,7 @@
   'use strict';
   // 붙어 다니는 목차·분류 줄이 머리 바로 아래에 오도록 머리 높이를 잰다.
   const head = document.querySelector('.site-head');
-  const setHead = () => { if (head) document.body.style.setProperty('--head-h', head.offsetHeight + 'px'); };
+  const setHead = () => { if (head) document.body.style.setProperty('--head-h', (head.offsetHeight + 22) + 'px'); };
   setHead();
   window.addEventListener('resize', setHead);
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://orakase.com/sitemap.xml

@@ -6,25 +6,25 @@ const galleries = {
 };
 const featured = {
   spinpop: {
-    title: 'SPINPOP', kicker: 'NEON ARCADE · ANDROID',
-    hook: '벽을 돌려.<br><em>콤보를 터뜨려.</em>', description: '드래그 하나로 공의 길을 바꾸는 60초 아케이드. 생각보다 바빠지는 손끝을 만나보세요.',
-    main: 'assets/spinpop-01.webp', next: 'assets/spinpop-03.webp',
+    title: '스핀팝\n(SpinPop)', kicker: 'NEON ARCADE · ANDROID',
+    hook: '벽을 돌려.<br><em>콤보를 터뜨려.</em>', description: '드래그 하나로 공의 길을 바꾸는 60초 아케이드. 벽을 돌려 표적을 맞히고 콤보를 이어보세요.',
+    main: '/assets/spinpop-01.webp', next: '/assets/spinpop-03.webp',
     mainAlt: 'SpinPop 기본 플레이의 실제 앱 화면', nextAlt: 'SpinPop 피버 모드의 실제 앱 화면',
     store: 'https://play.google.com/store/apps/details?id=com.mhaha.spinpop&hl=ko', storeText: 'SPINPOP 설치',
     note: 'Google Play · 무료 다운로드 · 광고 포함',
     video: 'https://www.youtube.com/watch?v=b8_XCU7r028', videoLabel: 'SpinPop 플레이 영상',
-    thumb: 'assets/spinpop-video.jpg', duration: '0:25', word: 'SPIN.', action: 'DRAG.\nBOUNCE.\nAGAIN.',
+    thumb: '/assets/spinpop-video.jpg', duration: '0:25', word: 'SPIN.', action: 'DRAG.\nBOUNCE.\nAGAIN.',
     status: '선택한 게임: SpinPop'
   },
   math: {
     title: '산수 지구\n방위대', kicker: 'MATH ACTION · ANDROID',
-    hook: '정답을 맞혀.<br><em>로켓을 쏴.</em>', description: '내려오는 산수식의 답을 입력하면 로켓 발사! 정답 하나로 지구를 지켜보세요.',
-    main: 'assets/math-01.webp', next: 'assets/math-03.webp',
+    hook: '정답을 맞혀.<br><em>로켓을 쏴.</em>', description: '내려오는 산수식의 답을 입력하면 로켓 발사! 익숙한 연산부터 연습하고 보스에 도전하세요.',
+    main: '/assets/math-01.webp', next: '/assets/math-03.webp',
     mainAlt: '산수 지구 방위대 기본 플레이의 실제 앱 화면', nextAlt: '산수 지구 방위대 피버 모드의 실제 앱 화면',
     store: 'https://play.google.com/store/apps/details?id=com.mhaha.sansudefense&hl=ko', storeText: '산수 지구 방위대 설치',
     note: 'Google Play · 무료 다운로드 · 광고 및 인앱 구매 포함',
     video: 'https://www.youtube.com/watch?v=lQX4FWV2WUM', videoLabel: '산수 지구 방위대 소개 영상',
-    thumb: 'assets/math-intro-lQX4FWV2WUM.jpg', duration: '3:50', word: 'MATH.', action: 'SOLVE.\nSHOOT.\nSAVE.',
+    thumb: '/assets/math-intro-lQX4FWV2WUM.jpg', duration: '3:50', word: 'MATH.', action: 'SOLVE.\nSHOOT.\nSAVE.',
     status: '선택한 게임: 산수 지구 방위대'
   }
 };
@@ -36,7 +36,7 @@ let currentIndex = 0;
 let opener;
 function renderGallery() {
   const gallery = galleries[currentGallery];
-  galleryImage.src = `assets/${gallery.prefix}-${String(currentIndex + 1).padStart(2, '0')}.webp`;
+  galleryImage.src = `/assets/${gallery.prefix}-${String(currentIndex + 1).padStart(2, '0')}.webp`;
   galleryImage.alt = `${gallery.title} · ${gallery.labels[currentIndex]}`;
   document.querySelector('#gallery-title').textContent = `${gallery.title} · ${gallery.labels[currentIndex]}`;
   document.querySelector('#gallery-position').textContent = `${currentIndex + 1} / ${gallery.labels.length}`;
@@ -181,7 +181,7 @@ document.querySelectorAll('[data-preview-switch]').forEach(control => {
   control.addEventListener('click', async () => {
     const oldIndex = Number(screen.dataset.index);
     const index = oldIndex === choices[0] ? choices[1] : choices[0];
-    const source = `assets/${galleries[key].prefix}-${String(index + 1).padStart(2, '0')}.webp`;
+    const source = `/assets/${galleries[key].prefix}-${String(index + 1).padStart(2, '0')}.webp`;
     const candidate = new Image();
     candidate.src = source;
     try { await candidate.decode(); } catch { return; }

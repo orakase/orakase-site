@@ -1,0 +1,14 @@
+.site-header{height:auto;min-height:76px;flex-wrap:wrap;gap:14px;padding-top:8px;padding-bottom:8px}
+.site-header .language-switch{display:flex;align-items:center;gap:4px;flex:0 0 auto;padding:3px;border:1px solid #63716955;border-radius:999px;font-size:12px;line-height:1.4;white-space:nowrap}
+.site-header .language-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 11px;color:inherit;text-decoration:none;border-radius:999px;font-weight:700}
+.site-header .language-switch a[aria-current="page"]{background:#173a31;color:#fff}
+.site-header .language-switch a:focus-visible{outline:3px solid #7a5bea;outline-offset:3px}
+html[lang="en"] .featured-heading h1{font-size:clamp(42px,7vw,100px)}
+html[lang="en"] .game-selector button strong{overflow-wrap:normal}
+@media(max-width:600px){.site-header{gap:8px}.site-header>nav:not(.language-switch){gap:12px;font-size:12px}.site-header .language-switch{margin-left:auto}.site-header .language-switch a{padding:6px 9px}.guide-page .site-header .language-switch{margin-left:auto}.guide-page .site-header>nav:not(.language-switch){flex-wrap:wrap}}
+
+html[lang="en"] .featured-hook,html[lang="en"] .game-hook,html[lang="en"] .story-body h2,html[lang="en"] .contact h2{letter-spacing:-.03em}
+
+.official-channels{display:flex;gap:18px;flex-wrap:wrap}.official-channels a{white-space:nowrap}
+
+footer{flex-wrap:wrap}@media(max-width:600px){.official-channels{width:100%;justify-content:flex-end;gap:20px}}

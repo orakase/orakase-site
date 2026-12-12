@@ -1,0 +1,36 @@
+/* Static right-handed previews assembled from the Android 1.0.75 game sprites. */
+.sansu-deck.catalogue-preview{margin:0 0 16px;background:#111426;color:#e9eefd}
+.sansu-deck-art{display:grid;grid-template-columns:minmax(44px,.8fr) minmax(0,3fr);gap:5px;width:min(100%,355px);margin-inline:auto;padding:13px}
+.sansu-deck-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-width:0}
+.sansu-deck-key{display:grid;place-items:center;aspect-ratio:1.55;min-height:25px;color:#ccd8ee;background:rgba(12,12,45,.92);border:1px solid #223;border-radius:8px;font:700 clamp(13px,2vw,23px)/1.05 ui-monospace,monospace}
+.sansu-deck-key::before{content:attr(data-legend)}
+.sansu-deck-key[data-v="del"]{color:#ff7766}
+.sansu-deck-key[data-v="fire"]{color:#88aaff;font-size:clamp(9px,1.5vw,13px)}
+.sansu-deck-fire{display:grid;align-content:center;justify-items:center;gap:4px;min-width:0;padding:3px;color:#aabbd0;background:linear-gradient(#18205a,#0c1030);border:2px solid #334488;border-radius:10px}
+.sansu-deck-fire::after{content:attr(data-legend);font:700 12px/1.15 system-ui,sans-serif}
+.sansu-deck .sansu-deck-fire img{display:block;width:min(100%,40px);height:40px;aspect-ratio:auto;object-fit:contain;image-rendering:pixelated}
+.sansu-deck:not([data-deck="default"]) .sansu-deck-key{color:var(--legend);border-color:transparent;border-radius:0;background:var(--caps) var(--col,0%) var(--row,0%) / 300% 400% no-repeat;image-rendering:pixelated;text-indent:-.65em}
+.sansu-deck:not([data-deck="default"]) .sansu-deck-fire{color:var(--dock-ink);background:var(--dock) center/100% 100% no-repeat;border:0;border-radius:0;image-rendering:pixelated}
+.sansu-deck[data-deck="repair"] :is([data-v="2"],[data-v="5"],[data-v="8"],[data-v="0"]){--legend:#fff0d1}
+.sansu-deck[data-deck="whale"] :is([data-v="del"],[data-v="fire"]){--legend:#243d50}
+.sansu-deck[data-deck="walnut"] :is([data-v="1"],[data-v="3"],[data-v="4"],[data-v="6"],[data-v="7"],[data-v="9"]){--legend:#49392e}
+.sansu-deck[data-deck="typewriter"] .sansu-deck-key{font-family:Georgia,serif;text-indent:0}
+.sansu-deck[data-deck="typewriter"] .sansu-deck-key:not([data-v="del"]):not([data-v="fire"])::before{transform:translateY(-.18em)}
+.sansu-deck .sansu-deck-key[data-v="fire"]{text-indent:0}
+.sansu-deck[data-deck="rabbit"]{--caps:url("/assets/catalog/math/keypads/artisan-rabbit.png");--dock:url("/assets/catalog/math/keypads/artisan-rabbit-dock.png");--legend:#54374f;--dock-ink:#54374f}
+.sansu-deck[data-deck="repair"]{--caps:url("/assets/catalog/math/keypads/artisan-repair.png");--dock:url("/assets/catalog/math/keypads/artisan-repair-dock.png");--legend:#253938;--dock-ink:#fff0c9}
+.sansu-deck[data-deck="whale"]{--caps:url("/assets/catalog/math/keypads/artisan-whale.png");--dock:url("/assets/catalog/math/keypads/artisan-whale-dock.png");--legend:#f1f0d7;--dock-ink:#f1f0d7}
+.sansu-deck[data-deck="walnut"]{--caps:url("/assets/catalog/math/keypads/artisan-walnut.png");--dock:url("/assets/catalog/math/keypads/artisan-walnut-dock.png");--legend:#fae4b9;--dock-ink:#fae4b9}
+.sansu-deck[data-deck="typewriter"]{--caps:url("/assets/catalog/math/keypads/artisan-typewriter.png");--dock:url("/assets/catalog/math/keypads/artisan-typewriter-dock.png");--legend:#3c3025;--dock-ink:#f3e3c0}
+.sansu-deck-key[data-v="1"]{--col:0%;--row:0.000000%}
+.sansu-deck-key[data-v="2"]{--col:50%;--row:0.000000%}
+.sansu-deck-key[data-v="3"]{--col:100%;--row:0.000000%}
+.sansu-deck-key[data-v="4"]{--col:0%;--row:33.333333%}
+.sansu-deck-key[data-v="5"]{--col:50%;--row:33.333333%}
+.sansu-deck-key[data-v="6"]{--col:100%;--row:33.333333%}
+.sansu-deck-key[data-v="7"]{--col:0%;--row:66.666667%}
+.sansu-deck-key[data-v="8"]{--col:50%;--row:66.666667%}
+.sansu-deck-key[data-v="9"]{--col:100%;--row:66.666667%}
+.sansu-deck-key[data-v="del"]{--col:0%;--row:100.000000%}
+.sansu-deck-key[data-v="0"]{--col:50%;--row:100.000000%}
+.sansu-deck-key[data-v="fire"]{--col:100%;--row:100.000000%}

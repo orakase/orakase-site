@@ -128,6 +128,9 @@ main>section{max-width:calc(var(--wrap) + var(--pad)*2);margin:0 auto;padding:cl
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tags span{font-size:12.5px;font-weight:600;line-height:1;padding:5px 10px;border-radius:999px;border:1px solid var(--hair);color:var(--soft)}
 .tags .tag-badge{display:inline-flex;align-items:center;gap:6px;border-color:rgba(255,201,74,.35);background:rgba(255,201,74,.1);color:var(--math);padding:4px 10px}
+.tags .tag-award{border-color:rgba(127,227,196,.4);background:rgba(127,227,196,.1);color:var(--spin)}
+.next .tags{margin-top:0}
+.next .tags span{font-size:13.5px;padding:7px 13px}
 .tag-badge svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .game-hook{font-size:clamp(24px,2.7vw,34px);line-height:1.22;letter-spacing:-.045em;font-weight:700}
 .game-desc{color:var(--soft);font-size:16px}
@@ -247,6 +250,9 @@ main>section.contact{display:grid;justify-items:center;gap:36px;text-align:cente
   .main-nav a{padding:7px 10px}
   .hero-actions .btn{flex:1 1 auto}
   .phone figcaption span{font-size:12.5px}
+  .tags .tag-badge{white-space:nowrap;font-size:12px;padding:4px 8px;gap:5px}
+  .game-head{gap:12px}
+  .game-head img{width:54px;height:54px;border-radius:15px}
   .game-links{grid-template-columns:1fr}
   .shots-row{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
   .shots-row .shot{flex:0 0 36%;height:auto;scroll-snap-align:start}

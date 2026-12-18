@@ -61,10 +61,10 @@ main>section{max-width:calc(var(--wrap) + var(--pad)*2);margin:0 auto;padding:cl
 .sec-head>p:last-child:not(.eyebrow){color:var(--soft)}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:999px;border:1px solid transparent;font-weight:700;font-size:16px;text-decoration:none;transition:transform .35s var(--ease),background-color .2s ease,border-color .2s ease,box-shadow .3s ease}
 .btn svg{width:15px;height:15px;fill:currentColor;flex:none}
-.btn-main,.btn-install{background:var(--paper);color:var(--ink)}
-.btn-main::after,.btn-install::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-18deg);opacity:0}
-.btn-main:hover,.btn-install:hover{box-shadow:0 0 0 5px rgba(255,255,255,.1),0 14px 40px -10px rgba(255,255,255,.35);background:#e7e9ee}
-.btn-main:hover::after,.btn-install:hover::after{animation:sheen .8s var(--ease)}
+.btn-main{background:var(--paper);color:var(--ink)}
+.btn-main::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-18deg);opacity:0}
+.btn-main:hover{box-shadow:0 0 0 5px rgba(255,255,255,.1),0 14px 40px -10px rgba(255,255,255,.35);background:#e7e9ee}
+.btn-main:hover::after{animation:sheen .8s var(--ease)}
 @keyframes sheen{0%{left:-60%;opacity:1}100%{left:130%;opacity:1}}
 .btn-ghost{border-color:var(--line);color:var(--paper);background:rgba(255,255,255,.03)}
 .btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
@@ -142,8 +142,8 @@ main>section{max-width:calc(var(--wrap) + var(--pad)*2);margin:0 auto;padding:cl
 .origin{font-size:14px;color:var(--mute)}
 .origin a{color:var(--paper);font-weight:600;text-underline-offset:4px;white-space:nowrap}
 .game-cta{display:grid;gap:12px;align-content:end}
-.btn-install{width:100%}
-.store-badge{justify-self:center;display:inline-flex;border-radius:10px;transition:transform .35s var(--ease)}
+.store-badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 16px}
+.store-badge{display:inline-flex;border-radius:10px;transition:transform .35s var(--ease)}
 .store-badge img{display:block;height:48px;width:auto}
 .store-badge:hover{transform:translateY(-2px)}
 .store-badge:focus-visible{outline:2px solid var(--paper);outline-offset:3px}

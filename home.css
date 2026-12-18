@@ -143,6 +143,10 @@ main>section{max-width:calc(var(--wrap) + var(--pad)*2);margin:0 auto;padding:cl
 .origin a{color:var(--paper);font-weight:600;text-underline-offset:4px;white-space:nowrap}
 .game-cta{display:grid;gap:12px;align-content:end}
 .btn-install{width:100%}
+.store-badge{justify-self:center;display:inline-flex;border-radius:10px;transition:transform .35s var(--ease)}
+.store-badge img{display:block;height:48px;width:auto}
+.store-badge:hover{transform:translateY(-2px)}
+.store-badge:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 .note{font-size:13px;color:var(--mute);text-align:center}
 .game-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .game-links a{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;height:100%;padding:14px 16px;border:1px solid var(--hair);border-radius:18px;background:rgba(255,255,255,.03);text-decoration:none;--accent:#fff}

@@ -239,3 +239,5 @@
 .catalogue-entry:hover .catalogue-entry-heading img{transform:scale(1.1) rotate(-5deg)}
 .catalogue-preview img{transition:transform 1s var(--ease)}
 .catalogue-entry:hover .catalogue-preview img{transform:scale(1.05)}
+.catalogue-preview-keypad{background:#111c3b}
+.catalogue-preview-keypad img{aspect-ratio:3/2;padding:14px}
